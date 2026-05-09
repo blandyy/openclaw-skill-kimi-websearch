@@ -24,10 +24,12 @@ client = OpenAI(
 def chat(messages) -> Choice:
     """询问 KIMI"""
     completion = client.chat.completions.create(
-        model="kimi-k2-turbo-preview",
+        model="kimi-k2.6",
         messages=messages,
-        temperature=0.6,
         max_tokens=32768,
+        extra_body={
+            "thinking": {"type": "disabled"}
+        },
         tools=[
             {
                 "type": "builtin_function",
